@@ -7,7 +7,7 @@ from .apps import app_client_id, app_metadata
 from .detector import ADBDetector, ADBError
 from .discord_rpc import DiscordRPC
 
-log = logging.getLogger("waydroid-presence.runtime")
+log = logging.getLogger("android-presence.runtime")
 
 
 class PresenceRuntime:
@@ -133,9 +133,9 @@ class PresenceRuntime:
             else:
                 self._select_client(self.config["discord"].get("client_id", ""))
                 self.rpc.update(
-                    self.config["presence"]["idle_details"], "Waydroid",
+                    self.config["presence"]["idle_details"], "Android",
                     self.config["presence"]["default_icon_key"], None,
-                    large_text=self.config["presence"].get("default_icon_text", "Waydroid"),
+                    large_text=self.config["presence"].get("default_icon_text", "Android"),
                     application_name=self.config["discord"].get("application_name") or None,
                 )
                 self.presence_suppressed = False

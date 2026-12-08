@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "waydroid-presence"
-version = "0.6.0"
-description = "Unprivileged Discord Rich Presence integration for Waydroid using ADB"
+name = "android-presence"
+version = "0.6.1"
+description = "Unprivileged Discord Rich Presence integration for Android using ADB"
 requires-python = ">=3.10"
 dependencies = ["PyYAML>=6.0", "pypresence>=4.6"]
 
@@ -13,10 +13,10 @@ dependencies = ["PyYAML>=6.0", "pypresence>=4.6"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]
-waydroid-presence = "waydroid_presence.cli:main"
+android-presence = "android_presence.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-waydroid_presence = ["data/*.json"]
+android_presence = ["data/*.json"]

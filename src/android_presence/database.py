@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-log = logging.getLogger("waydroid-presence.database")
+log = logging.getLogger("android-presence.database")
 
 DATABASE_VERSION = 1
 PACKAGE_PATTERN = re.compile(r"[A-Za-z0-9_.]+")
@@ -24,7 +24,7 @@ class DatabaseError(ValueError):
 def user_database_path() -> Path:
     """Return the per-user database path that survives installer updates."""
     base = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
-    return Path(base).expanduser() / "waydroid-presence" / "apps.json"
+    return Path(base).expanduser() / "android-presence" / "apps.json"
 
 
 def _require_text(value: Any, field: str, package: str, *, limit: int = 2048) -> str:

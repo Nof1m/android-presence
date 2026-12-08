@@ -1,11 +1,11 @@
-from waydroid_presence.apps import app_client_id, app_metadata
+from android_presence.apps import app_client_id, app_metadata
 
 
 def test_default_metadata_uses_package_name():
     result = app_metadata("com.example.game", {"apps": {"custom": {}}, "presence": {"show_package_name": True}})
     assert result["details"] == "Playing com.example.game"
     assert result["state"] == "com.example.game"
-    assert result["large_image"] == "waydroid"
+    assert result["large_image"] == "Android"
 
 
 def test_custom_metadata_and_buttons():

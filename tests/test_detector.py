@@ -1,4 +1,4 @@
-from waydroid_presence.detector import ADBDetector
+from android_presence.detector import ADBDetector
 
 
 def test_extracts_current_focus_package(monkeypatch):

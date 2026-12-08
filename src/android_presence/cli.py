@@ -21,11 +21,11 @@ from .detector import ADBDetector
 
 EPILOG = """\
 examples:
-  waydroid-presence --current
-  waydroid-presence --validate-config
-  waydroid-presence --db-lookup com.aniplex.fategrandorder
-  waydroid-presence --db-set com.example.game --db-icon https://cdn.example/icon.png
-  waydroid-presence --packages --user
+  android-presence --current
+  android-presence --validate-config
+  android-presence --db-lookup com.aniplex.fategrandorder
+  android-presence --db-set com.example.game --db-icon https://cdn.example/icon.png
+  android-presence --packages --user
 """
 
 
@@ -46,13 +46,13 @@ def setup_logging(config: dict, verbose: bool = False) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="waydroid-presence",
-        description="Discord Rich Presence for Waydroid",
+        prog="android-presence",
+        description="ADB Android Presence",
         epilog=EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("--version", action="version", version=f"Waydroid Presence {__version__}")
-    parser.add_argument("--config", default="~/.config/waydroid-presence/config.yaml",
+    parser.add_argument("--version", action="version", version=f"Android Presence {__version__}")
+    parser.add_argument("--config", default="~/.config/android-presence/config.yaml",
                         help="configuration file (default: %(default)s)")
     parser.add_argument("--verbose", "-v", action="store_true", help="enable debug logging")
 
@@ -64,7 +64,7 @@ def build_parser() -> argparse.ArgumentParser:
     diagnostics.add_argument("--test", action="store_true",
                              help="test ADB and Discord connectivity")
     diagnostics.add_argument("--packages", action="store_true",
-                             help="list package IDs installed in Waydroid")
+                             help="list package IDs installed on Android System")
     diagnostics.add_argument("--doctor", action="store_true",
                              help="run read-only environment diagnostics")
 

@@ -105,7 +105,7 @@ class ADBDetector:
 
         online = [d.serial for d in self.list_devices() if d.state == "device"]
         if not online:
-            raise ADBError("No authorized ADB devices found. Connect Waydroid with 'adb connect IP:5555'.")
+            raise ADBError("No authorized ADB devices found. Connect Android with 'adb connect IP:PORT'.")
         if len(online) > 1:
             raise ADBError("Multiple ADB devices found. Set adb.device to the desired serial in config.yaml.")
         return online[0]

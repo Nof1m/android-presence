@@ -1,4 +1,4 @@
-from waydroid_presence import discord_rpc
+from android_presence import discord_rpc
 
 
 class FakePresence:

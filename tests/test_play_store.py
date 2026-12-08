@@ -1,8 +1,8 @@
 import pytest
 
-from waydroid_presence import play_store
-from waydroid_presence.database import AppDatabase
-from waydroid_presence.play_store import MetadataResolver, icon_url, parse_page
+from android_presence import play_store
+from android_presence.database import AppDatabase
+from android_presence.play_store import MetadataResolver, icon_url, parse_page
 
 PAGE = """
 <html><head>

@@ -1,5 +1,5 @@
 import time
-from waydroid_presence.runtime import PresenceRuntime
+from android_presence.runtime import PresenceRuntime
 
 
 class Detector:
@@ -30,7 +30,7 @@ def make_config():
         "adb": {"reconnect": False, "endpoint": "", "reconnect_interval": 5},
         "discord": {"presence_refresh_interval": 15},
         "presence": {"unavailable_behavior": "keep", "idle_behavior": "clear", "show_elapsed_time": True,
-                     "poll_interval": 5, "unavailable_clear_after": 30, "default_icon_key": "waydroid", "default_icon_text": "Waydroid", "idle_details": "Idle"},
+                     "poll_interval": 5, "unavailable_clear_after": 30, "default_icon_key": "waydroid", "default_icon_text": "Android", "idle_details": "Idle"},
     }
 
 
@@ -52,7 +52,7 @@ def test_runtime_clears_when_launcher_is_detected():
 def test_runtime_clears_stale_presence_after_adb_timeout():
     class BrokenDetector(Detector):
         def foreground_package(self, ignored):
-            from waydroid_presence.detector import ADBError
+            from android_presence.detector import ADBError
             raise ADBError("offline")
 
     rpc = RPC()
@@ -71,7 +71,7 @@ def test_runtime_republishes_same_app_after_adb_recovery():
         def foreground_package(self, ignored):
             result = next(self.results)
             if result is None:
-                from waydroid_presence.detector import ADBError
+                from android_presence.detector import ADBError
                 raise ADBError("offline")
             return result
 
@@ -86,8 +86,8 @@ def test_runtime_republishes_same_app_after_adb_recovery():
 
 
 def test_runtime_clears_stale_presence_after_keep_timeout(monkeypatch):
-    from waydroid_presence import runtime as runtime_module
-    from waydroid_presence.detector import ADBError
+    from android_presence import runtime as runtime_module
+    from android_presence.detector import ADBError
 
     class BrokenDetector(Detector):
         def foreground_package(self, ignored):
@@ -108,7 +108,7 @@ def test_runtime_clears_stale_presence_after_keep_timeout(monkeypatch):
 
 
 def test_runtime_forces_periodic_refresh(monkeypatch):
-    from waydroid_presence import runtime as runtime_module
+    from android_presence import runtime as runtime_module
 
     clock = [100.0]
     monkeypatch.setattr(runtime_module.time, "monotonic", lambda: clock[0])
@@ -141,12 +141,12 @@ def test_runtime_reconfigure_updates_ignored_packages_and_settings():
 
     updated = make_config()
     updated["discord"].update(client_id="456", reconnect_interval=7)
-    updated["adb"].update(executable="/custom/adb", device="waydroid", timeout=20)
+    updated["adb"].update(executable="/custom/adb", device="android", timeout=20)
     updated["apps"]["ignored_packages"] = ["com.android.launcher3", "com.example.ignore"]
     runtime.reconfigure(updated)
 
     assert runtime.ignored == {"com.android.launcher3", "com.example.ignore"}
-    assert detector.settings == ("/custom/adb", "waydroid", 20)
+    assert detector.settings == ("/custom/adb", "android", 20)
     assert rpc.settings == ("456", 7)
 
 

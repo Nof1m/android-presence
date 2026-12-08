@@ -21,13 +21,13 @@ DEFAULTS: dict[str, Any] = {
     "presence": {
         "poll_interval": 5, "idle_behavior": "clear",
         "unavailable_behavior": "keep", "unavailable_clear_after": 30, "default_icon_key": "waydroid",
-        "default_icon_text": "Waydroid", "show_package_name": True,
+        "default_icon_text": "Android", "show_package_name": True,
         "show_elapsed_time": True, "idle_details": "Idle",
     },
     "apps": {"ignored_packages": ["com.android.launcher3"], "custom": {}},
     "database": {"auto_lookup": True, "timeout": 8, "cooldown": 600},
     "runtime": {"config_reload_interval": 3},
-    "logging": {"level": "INFO", "file": "~/.local/state/waydroid-presence/waydroid-presence.log"},
+    "logging": {"level": "INFO", "file": "~/.local/state/android-presence/android-presence.log"},
 }
 
 
@@ -142,7 +142,7 @@ class ConfigReloader:
         self.path = Path(path).expanduser()
         self.config = initial_config
         self._signature = self._file_signature()
-        self.log = logging.getLogger("waydroid-presence.config")
+        self.log = logging.getLogger("android-presence.config")
 
     def _file_signature(self):
         try:

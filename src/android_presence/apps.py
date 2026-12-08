@@ -43,11 +43,11 @@ def app_metadata(package: str, config: dict, database=None) -> dict:
 
     name = str(custom.get("name") or entry.get("name") or package)
     details = str(custom.get("details") or f"Playing {name}")
-    state = str(custom.get("state") or (package if show_package else "Waydroid"))
+    state = str(custom.get("state") or (package if show_package else "Android"))
     icon = (
         custom.get("icon")
         or entry.get("icon")
-        or presence.get("default_icon_key", "waydroid")
+        or presence.get("default_icon_key", "Android")
     )
     activity = {
         "details": details,

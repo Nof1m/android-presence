@@ -1,9 +1,22 @@
 # Changelog
 
+Notable changes to Android Presence are documented here.
+
+## 0.6.1
+
+- Renamed the project and Python package from Waydroid Presence / `waydroid_presence` to Android Presence / `android_presence`.
+- Renamed the command-line executable and user systemd unit to `android-presence` and `android-presence.service`.
+- Moved application state and configuration paths to `~/.local/share/android-presence` and `~/.config/android-presence`.
+- Generalized the ADB integration and project description to support physical Android devices as well as Waydroid, provided the device is authorized and reachable through ADB.
+- Updated installer and uninstaller paths, systemd unit template, package metadata and documentation for the new identity.
+- Existing Waydroid Presence configuration and user database are not imported automatically; the README documents the manual migration steps.
+- Replaced the Waydroid-specific idle activity label with `Android`, while retaining the historical `waydroid` fallback asset key for existing Discord applications.
+- Synchronized the runtime version string with the package version (`0.6.1`).
+
 ## 0.6.0
 
 - Added a package-keyed application database so known Android apps automatically display the correct Discord image and display name.
-- Added a bundled seed database (`src/waydroid_presence/data/apps.json`) with a curated set of popular games, plus a user database at `~/.local/share/waydroid-presence/apps.json` that survives installer updates.
+- Added a bundled seed database (`src/android_presence/data/apps.json`) with a curated set of popular games, plus a user database at `~/.local/share/android-presence/apps.json` that survives installer updates.
 - Lookup precedence is `apps.custom` override, then user database, then bundled seed, then `presence.default_icon_key`; updates layer field by field instead of replacing whole entries.
 - Database icons are public `http(s)` URLs, which Discord fetches and caches, so games no longer need an uploaded Rich Presence asset per title.
 - Added `--db-path`, `--db-lookup PACKAGE`, `--db-fetch PACKAGE`, `--db-set PACKAGE [--db-icon] [--db-name] [--db-large-text] [--db-client-id]` and `--db-remove PACKAGE`.

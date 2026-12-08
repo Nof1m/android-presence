@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from waydroid_presence.database import (
+from android_presence.database import (
     AppDatabase,
     DatabaseError,
     normalize_entry,
@@ -11,7 +11,7 @@ from waydroid_presence.database import (
     user_database_path,
 )
 
-SEED = Path(__file__).resolve().parents[1] / "src" / "waydroid_presence" / "data" / "apps.json"
+SEED = Path(__file__).resolve().parents[1] / "src" / "android_presence" / "data" / "apps.json"
 
 
 def make_database(tmp_path, seed=None, strict=True):
@@ -146,7 +146,7 @@ def test_broken_user_database_is_ignored_unless_strict(tmp_path):
 
 def test_user_database_path_follows_xdg_data_home(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
-    assert user_database_path() == tmp_path / "waydroid-presence" / "apps.json"
+    assert user_database_path() == tmp_path / "android-presence" / "apps.json"
     monkeypatch.delenv("XDG_DATA_HOME")
     assert user_database_path().name == "apps.json"
-    assert user_database_path().parent.name == "waydroid-presence"
+    assert user_database_path().parent.name == "android-presence"

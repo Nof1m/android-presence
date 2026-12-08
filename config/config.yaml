@@ -1,4 +1,4 @@
-# Waydroid Presence
+# Android Presence
 # Changes are applied live; invalid edits are logged and the last valid
 # configuration stays active.
 
@@ -22,7 +22,7 @@ presence:
   unavailable_behavior: keep     # keep | clear
   unavailable_clear_after: 30    # seconds without ADB before clearing; 0 = never
   default_icon_key: waydroid     # fallback when no database entry or override exists
-  default_icon_text: Waydroid
+  default_icon_text: Android
   show_package_name: true        # show the package ID in the state line
   show_elapsed_time: true        # show the session timer
   idle_details: Idle
@@ -62,4 +62,4 @@ runtime:
 
 logging:
   level: INFO                     # DEBUG | INFO | WARNING | ERROR
-  file: ~/.local/state/waydroid-presence/waydroid-presence.log
+  file: ~/.local/state/android-presence/android-presence.log

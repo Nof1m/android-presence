@@ -12,7 +12,7 @@ except ImportError:  # pragma: no cover - reported when a connection is attempte
     Presence = None
     DiscordNotFound = PyPresenceException = Exception
 
-log = logging.getLogger("waydroid-presence.discord")
+log = logging.getLogger("android-presence.discord")
 
 
 class DiscordRPC:

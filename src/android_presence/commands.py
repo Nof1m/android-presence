@@ -1,4 +1,4 @@
-"""Command implementations for the ``waydroid-presence`` entry point.
+"""Command implementations for the ``android-presence`` entry point.
 
 ``cli.py`` only parses arguments and dispatches; the actual work lives here so
 the flow of each command can be read top to bottom.
@@ -43,7 +43,7 @@ def run_profile_template(package: str) -> int:
         package: {
             "name": package,
             "details": f"Playing {package}",
-            "state": "Waydroid",
+            "state": "Android",
             "icon": "",
         }
     }
@@ -114,7 +114,7 @@ def run_doctor(config: dict, config_path: str) -> int:
 
     try:
         result = subprocess.run(
-            ["systemctl", "--user", "is-active", "waydroid-presence.service"],
+            ["systemctl", "--user", "is-active", "android-presence.service"],
             capture_output=True, text=True, timeout=5, check=False,
         )
         state = result.stdout.strip() or result.stderr.strip() or "unknown"
@@ -282,9 +282,9 @@ def run_daemon(args: argparse.Namespace, config: dict, detector: ADBDetector) ->
     interval = config["presence"]["poll_interval"]
     reloader = ConfigReloader(args.config, config)
     last_reload_check = 0.0
-    log = logging.getLogger("waydroid-presence")
+    log = logging.getLogger("android-presence")
 
-    log.info("Waydroid Presence %s started (poll interval: %ss).", __version__, interval)
+    log.info("Android Presence %s started (poll interval: %ss).", __version__, interval)
     try:
         while not stop:
             now = time.monotonic()
@@ -302,5 +302,5 @@ def run_daemon(args: argparse.Namespace, config: dict, detector: ADBDetector) ->
     finally:
         rpc.clear()
         rpc.close()
-        log.info("Waydroid Presence stopped.")
+        log.info("Android Presence stopped.")
     return 0

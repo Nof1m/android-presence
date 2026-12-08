@@ -2,8 +2,8 @@
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/waydroid-presence"
-CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/waydroid-presence"
+INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/android-presence"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/android-presence"
 UNIT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 PYTHON="${PYTHON:-python3}"
 
@@ -17,7 +17,7 @@ command -v "${ADB_BIN:-/usr/bin/adb}" >/dev/null || echo "Warning: adb was not f
 
 mkdir -p "$INSTALL_DIR" "$CONFIG_DIR" "$UNIT_DIR"
 # Stop an existing user service before replacing its Python modules.
-systemctl --user stop waydroid-presence.service 2>/dev/null || true
+systemctl --user stop android-presence.service 2>/dev/null || true
 # Remove the source tree and any stale build artifacts. A leftover build/
 # directory makes setuptools skip files whose copied mtime is older than the
 # cached ones, which silently installs a mix of old and new modules.
@@ -39,17 +39,17 @@ else
 fi
 
 sed "s|@INSTALL_DIR@|$INSTALL_DIR|g" \
-  "$ROOT/systemd/waydroid-presence.service.in" \
-  > "$UNIT_DIR/waydroid-presence.service"
+  "$ROOT/systemd/android-presence.service.in" \
+  > "$UNIT_DIR/android-presence.service"
 
 systemctl --user daemon-reload
-systemctl --user enable --now waydroid-presence.service
+systemctl --user enable --now android-presence.service
 
 echo
-echo "Waydroid Presence installed: $("$INSTALL_DIR/.venv/bin/waydroid-presence" --version)"
-if ! "$INSTALL_DIR/.venv/bin/waydroid-presence" --db-path >/dev/null 2>&1; then
+echo "Android Presence installed: $("$INSTALL_DIR/.venv/bin/android-presence" --version)"
+if ! "$INSTALL_DIR/.venv/bin/android-presence" --db-path >/dev/null 2>&1; then
   echo "Warning: this build looks incomplete. Re-run the installer." >&2
 fi
 echo "Edit: $CONFIG_DIR/config.yaml"
-echo "Then restart: systemctl --user restart waydroid-presence.service"
-echo "Logs: journalctl --user -u waydroid-presence.service -f"
+echo "Then restart: systemctl --user restart android-presence.service"
+echo "Logs: journalctl --user -u android-presence.service -f"

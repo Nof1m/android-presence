@@ -20,7 +20,7 @@ from typing import Callable
 
 from .database import AppDatabase
 
-log = logging.getLogger("waydroid-presence.play")
+log = logging.getLogger("android-presence.play")
 
 STORE_URL = "https://play.google.com/store/apps/details"
 ICON_HOST = "play-lh.googleusercontent.com"
