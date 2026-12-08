@@ -19,7 +19,7 @@ Discord Rich Presence for applications running on Android devices, using ADB. Su
 
 If a future feature appears to require root, the project should first seek an unprivileged ADB, user-session, or Android/ADB interface instead.
 
-See [`CHANGELOG.md`](docs/CHANGELOG.md) for version history.
+See [`CHANGELOG.md`](CHANGELOG.md) for version history.
 
 ## Licensing and upstream
 
